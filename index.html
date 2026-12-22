@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Maestrum — Perform Music with Movement</title>
-  <meta name="description" content="Maestrum transforms hand movements into expressive music control using computer vision. No extra hardware. Works with any major DAW. Join the waitlist for early access." />
+  <meta name="description" content="Maestrum transforms hand movements into expressive music control using computer vision. No extra hardware. Works with any major DAW. Available now for macOS and Windows." />
   <meta name="keywords" content="gesture control, music production, MIDI controller, hand tracking, DAW, music software, Ableton, FL Studio, webcam music control, live performance, music technology" />
   <meta name="author" content="Maestrum" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -40,9 +40,10 @@
     "operatingSystem": ["Windows", "macOS"],
     "offers": {
       "@type": "Offer",
-      "price": "0",
+      "price": "30",
       "priceCurrency": "USD",
-      "availability": "https://schema.org/PreOrder"
+      "availability": "https://schema.org/InStock",
+      "url": "https://maestrum.gumroad.com/l/buy-maestrum"
     },
     "description": "Maestrum transforms hand movements into expressive music control using computer vision. No extra hardware. Works with any major DAW.",
     "featureList": [
@@ -107,11 +108,11 @@
         <li><a href="#feel">Experience</a></li>
         <li><a href="#proof">Why It Travels</a></li>
         <li><a href="#quickstart">Quick Start</a></li>
-        <li><a href="#waitlist">Early Access</a></li>
+        <li><a href="#buy">Pricing</a></li>
       </ul>
 
       <div class="nav__actions">
-        <button onclick="openWaitlistModal()" class="btn btn-primary nav__cta">Join the waitlist</button>
+        <a href="#buy" class="btn btn-primary nav__cta">Get Maestrum</a>
       </div>
     </div>
   </nav>
@@ -146,11 +147,11 @@
           </p>
 
           <div class="hero__actions">
-            <button onclick="openWaitlistModal()" class="btn btn-primary btn-lg">Join the waitlist</button>
-            <a href="#feel" class="btn btn-outline btn-lg">See how it works</a>
+            <a href="https://maestrum.gumroad.com/l/buy-maestrum?wanted=true" data-buy="hero" class="btn btn-primary btn-lg">Get Maestrum — $30</a>
+            <a href="#about" class="btn btn-outline btn-lg">Watch the demo</a>
           </div>
 
-          <p class="hero__note">Works with Ableton, FL Studio, Logic, and more.</p>
+          <p class="hero__note">One-time payment. For macOS and Windows. Works with Ableton, FL Studio, Logic, and more.</p>
         </div>
 
         <div class="hero__visual">
@@ -367,6 +368,9 @@
             allowfullscreen
           ></iframe>
         </div>
+        <div class="value-prop__cta">
+          <a href="https://maestrum.gumroad.com/l/buy-maestrum?wanted=true" data-buy="demo" class="btn btn-primary btn-lg">Get Maestrum — $30</a>
+        </div>
       </div>
     </div>
   </section>
@@ -535,21 +539,45 @@
 
 
   <!-- =====================================================
-       WAITLIST CTA
+       BUY
        ===================================================== -->
-  <section class="waitlist" id="waitlist">
+  <section class="buy" id="buy">
     <div class="container">
-      <div class="waitlist__inner">
-        <p class="waitlist__overline">Early Access</p>
-        <h2 class="waitlist__title">
-          Be first to<br/>perform with Maestrum.
-        </h2>
-        <p class="waitlist__sub">
-          Join the waitlist to receive early access, product updates,
-          and launch news. No spam — just the moment it's ready.
-        </p>
+      <div class="buy__header">
+        <p class="buy__overline">Available now</p>
+        <h2 class="buy__title">Your webcam is already the hardware.</h2>
+      </div>
 
-        <button onclick="openWaitlistModal()" class="btn btn-primary btn-lg">Get early access</button>
+      <div class="buy__card">
+        <div class="buy__offer">
+          <p class="buy__product">Maestrum for macOS and Windows</p>
+          <p class="buy__price">$30</p>
+          <p class="buy__terms">One-time payment, in US dollars</p>
+          <a href="https://maestrum.gumroad.com/l/buy-maestrum?wanted=true" data-buy="pricing" class="btn btn-primary btn-lg">Buy and download</a>
+          <p class="buy__note">Secure checkout on Gumroad. On your phone? Buy now and open the link in your receipt email on your computer.</p>
+        </div>
+        <ul class="buy__list">
+          <li>Control filters, volume, effects and any other MIDI-mappable parameter with your hands</li>
+          <li>Works with Ableton Live, FL Studio, Logic Pro and any MIDI-compatible DAW</li>
+          <li>Access to future updates</li>
+          <li>Personal and commercial use: shows, recordings, videos</li>
+          <li>Direct support from the creator</li>
+        </ul>
+      </div>
+
+      <div class="buy__faq">
+        <details>
+          <summary>What do I need to run it?</summary>
+          <p>A Mac or Windows computer, a webcam, and a DAW that supports MIDI. No gloves, sensors or other controllers.</p>
+        </details>
+        <details>
+          <summary>Is there extra setup on Windows?</summary>
+          <p>Yes. Windows needs additional drivers to run Maestrum. The <a href="src/How_To_Install_Drivers_Windows.pdf" target="_blank" rel="noopener">driver guide (PDF)</a> shows how to install them.</p>
+        </details>
+        <details>
+          <summary>Can I use it in paid gigs and releases?</summary>
+          <p>Yes. The license covers personal and commercial use, including performances, recordings, videos and projects.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -565,30 +593,10 @@
         <h2 class="final-cta__headline">
           Perform music in a<br/>way people can <em>see.</em>
         </h2>
-        <button onclick="openWaitlistModal()" class="btn btn-primary btn-lg">Join the waitlist</button>
+        <a href="https://maestrum.gumroad.com/l/buy-maestrum?wanted=true" data-buy="final" class="btn btn-primary btn-lg">Get Maestrum — $30</a>
       </div>
     </div>
   </section>
-
-
-  <!-- =====================================================
-       WAITLIST MODAL
-       ===================================================== -->
-  <div id="waitlist-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Join Maestrum Waitlist">
-    <div class="modal-content">
-      <button class="modal-close" onclick="closeWaitlistModal()" aria-label="Close">&times;</button>
-      <iframe
-        data-tally-src="https://tally.so/embed/QK1zdG?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
-        loading="lazy"
-        width="100%"
-        height="498"
-        frameborder="0"
-        marginheight="0"
-        marginwidth="0"
-        title="Join Maestrum Waitlist"
-      ></iframe>
-    </div>
-  </div>
 
 
   <!-- =====================================================
@@ -603,6 +611,7 @@
           <li><a href="#about">Demo</a></li>
           <li><a href="#compat">Compatibility</a></li>
           <li><a href="#quickstart">Quick Start</a></li>
+          <li><a href="#buy">Pricing</a></li>
           <li><a href="#">Privacy</a></li>
           <li><a href="#">Terms</a></li>
           <li><a href="#">Contact</a></li>
@@ -615,7 +624,7 @@
 
 
   <!-- =====================================================
-       SCRIPT — Minimal waitlist handling
+       SCRIPT
        ===================================================== -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/animejs@4.0.2/lib/anime.iife.min.js"></script>
@@ -672,25 +681,14 @@
       requestAnimationFrame(frame);
     })();
 
-    // Modal
-    var modal = document.getElementById('waitlist-modal');
-    function openWaitlistModal() {
-      modal.classList.add('is-open');
-      document.body.style.overflow = 'hidden';
-      // Load Tally embeds on first open
-      var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function(e){e.src=e.dataset.tallySrc;});};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}
-    }
-    function closeWaitlistModal() {
-      modal.classList.remove('is-open');
-      document.body.style.overflow = '';
-    }
-    // Close on backdrop click
-    modal.addEventListener('click', function(e) {
-      if (e.target === modal) closeWaitlistModal();
-    });
-    // Close on Escape
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') closeWaitlistModal();
+    // Track which buy button sends people to checkout
+    document.querySelectorAll('[data-buy]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        gtag('event', 'buy_click', {
+          button_location: link.dataset.buy,
+          transport_type: 'beacon'
+        });
+      });
     });
   </script>
 
