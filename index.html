@@ -3,12 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    // Send Portuguese-speaking visitors to /pt/, unless they picked English (?lang=en).
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try {
+        if (lang) localStorage.setItem('lang', lang);
+        else lang = localStorage.getItem('lang');
+      } catch (_) { /* storage blocked: fall back to the browser language */ }
+      if (!lang) lang = navigator.language || '';
+      if (/^pt/i.test(lang)) location.replace('/pt/' + location.search + location.hash);
+    })();
+  </script>
   <title>Maestrum: Perform Music with Movement</title>
   <meta name="description" content="Maestrum transforms hand movements into expressive music control using computer vision. No extra hardware. Works with any major DAW. Available now for macOS and Windows." />
   <meta name="keywords" content="gesture control, music production, MIDI controller, hand tracking, DAW, music software, Ableton, FL Studio, webcam music control, live performance, music technology" />
   <meta name="author" content="Maestrum" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://maestrum.io/" />
+  <link rel="alternate" hreflang="en" href="https://maestrum.io/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://maestrum.io/pt/" />
+  <link rel="alternate" hreflang="x-default" href="https://maestrum.io/" />
 
   <!-- Theme -->
   <meta name="theme-color" content="#F4F3EF" />
@@ -112,6 +127,7 @@
       </ul>
 
       <div class="nav__actions">
+        <a href="/pt/?lang=pt" class="nav__login" hreflang="pt-BR" lang="pt-BR" aria-label="Ver em português">PT</a>
         <a href="#buy" class="btn btn-primary nav__cta">Get Maestrum</a>
       </div>
     </div>
@@ -531,7 +547,7 @@
         </details>
         <details>
           <summary>Is there extra setup on Windows?</summary>
-          <p>Yes. Windows needs additional drivers to run Maestrum. The <a href="src/How_To_Install_Drivers_Windows.pdf" target="_blank" rel="noopener">driver guide (PDF)</a> shows how to install them.</p>
+          <p>Yes. You will need to download MIDI drivers. Use <a href="https://springbeats.com/sbvmidi/" target="_blank" rel="noopener">https://springbeats.com/sbvmidi/</a> for an easy setup.</p>
         </details>
         <details>
           <summary>Can I use it in paid gigs and releases?</summary>
