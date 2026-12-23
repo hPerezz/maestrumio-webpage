@@ -642,6 +642,7 @@ section {
   line-height: 1.7;
   color: var(--gray);
   max-width: 620px;
+  text-wrap: balance;
 }
 
 .compat-card {
@@ -904,7 +905,8 @@ section {
 
 .buy__price {
   font-family: var(--font-orbitron);
-  font-size: 72px;
+  font-size: clamp(50px, 14vw, 72px);
+  white-space: nowrap;
   font-weight: 900;
   letter-spacing: -0.03em;
   line-height: 1;

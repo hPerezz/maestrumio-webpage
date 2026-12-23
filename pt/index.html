@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    // Remember an explicit choice of Portuguese (?lang=pt).
+    try {
+      if (new URLSearchParams(location.search).get('lang') === 'pt') localStorage.setItem('lang', 'pt');
+    } catch (_) {}
+  </script>
+  <title>Maestrum: toque música com movimento</title>
+  <meta name="description" content="O Maestrum transforma os movimentos das mãos em controle musical usando a webcam. Sem hardware extra. Funciona com as principais DAWs. Disponível para macOS e Windows." />
+  <meta name="keywords" content="controle por gestos, produção musical, controlador MIDI, rastreamento de mãos, DAW, software de música, Ableton, FL Studio, controle musical por webcam, performance ao vivo, tecnologia musical" />
+  <meta name="author" content="Maestrum" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://maestrum.io/pt/" />
+  <link rel="alternate" hreflang="en" href="https://maestrum.io/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://maestrum.io/pt/" />
+  <link rel="alternate" hreflang="x-default" href="https://maestrum.io/" />
+
+  <!-- Theme -->
+  <meta name="theme-color" content="#F4F3EF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://maestrum.io/pt/" />
+  <meta property="og:title" content="Maestrum: toque música com movimento" />
+  <meta property="og:description" content="O Maestrum transforma os movimentos das mãos em controle musical usando a webcam. Sem hardware extra. Funciona com as principais DAWs." />
+  <meta property="og:image" content="https://hperez.com.br/uploader/files/693973f1467f0.png" />
+  <meta property="og:site_name" content="Maestrum" />
+  <meta property="og:locale" content="pt_BR" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://maestrum.io/pt/" />
+  <meta name="twitter:title" content="Maestrum: suas mãos viram o instrumento" />
+  <meta name="twitter:description" content="O Maestrum transforma os movimentos das mãos em controle musical usando a webcam. Sem hardware extra. Funciona com as principais DAWs." />
+  <meta name="twitter:image" content="https://hperez.com.br/uploader/files/693973f1467f0.png" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Maestrum",
+    "applicationCategory": "MusicApplication",
+    "operatingSystem": ["Windows", "macOS"],
+    "offers": {
+      "@type": "Offer",
+      "price": "30",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://maestrum.gumroad.com/l/buy-maestrum"
+    },
+    "description": "O Maestrum transforma os movimentos das mãos em controle musical usando a webcam. Sem hardware extra. Funciona com as principais DAWs.",
+    "featureList": [
+      "Toque música com as mãos",
+      "Controle sua DAW com gestos",
+      "Controlador MIDI por rastreamento de mãos",
+      "Controle por gestos via webcam",
+      "21 pontos da mão rastreados",
+      "Processamento em tempo real a 60 fps"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Maestrum",
+    "url": "https://maestrum.io",
+    "logo": "https://maestrum.io/src/logo/logotipo.svg",
+    "description": "Controle música com gestos das mãos usando a sua webcam."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "Demo do Maestrum",
+    "description": "Veja como o Maestrum funciona: controle música com gestos das mãos usando a sua webcam",
+    "thumbnailUrl": "https://img.youtube.com/vi/8XGvAGfeQHI/maxresdefault.jpg",
+    "uploadDate": "2024-01-01",
+    "duration": "PT3M",
+    "contentUrl": "https://www.youtube.com/watch?v=8XGvAGfeQHI",
+    "embedUrl": "https://www.youtube.com/embed/8XGvAGfeQHI"
+  }
+  </script>
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-48R6YHGV0F"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-48R6YHGV0F');
+  </script>
+
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+
+  <!-- =====================================================
+       NAVIGATION
+       ===================================================== -->
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="#" aria-label="Início do Maestrum">
+        <img class="nav__logo" src="../src/logo/logotipo.svg" alt="Maestrum" />
+      </a>
+
+      <ul class="nav__links">
+        <li><a href="#about">Demo</a></li>
+        <li><a href="#compat">Compatibilidade</a></li>
+        <li><a href="#feel">Experiência</a></li>
+        <li><a href="#proof">Em vídeo</a></li>
+        <li><a href="#quickstart">Como começar</a></li>
+        <li><a href="#buy">Preço</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <a href="/?lang=en" class="nav__login" hreflang="en" lang="en" aria-label="View in English">EN</a>
+        <a href="#buy" class="btn btn-primary nav__cta">Comprar</a>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- =====================================================
+       HERO
+       ===================================================== -->
+  <section class="hero" id="hero">
+    <div class="hero__particles" id="creature-wrapper">
+      <div id="creature"></div>
+    </div>
+    <div class="container">
+      <div class="hero__inner">
+
+        <div class="hero__content">
+          <h1 class="hero__headline">
+            Suas mãos<br/>
+            viram o<br/>
+            <em>instrumento</em>
+          </h1>
+
+          <p class="hero__sub">
+            O Maestrum usa a sua webcam para captar os movimentos das mãos em tempo real
+            e transformar cada gesto em controle musical. Sem sensores, sem luvas,
+            sem hardware extra.
+          </p>
+
+          <div class="hero__actions">
+            <a href="https://maestrum.gumroad.com/l/buy-maestrum?wanted=true" data-buy="hero" class="btn btn-primary btn-lg">Comprar por US$ 30</a>
+            <a href="#about" class="btn btn-outline btn-lg">Ver a demo</a>
+          </div>
+
+          <p class="hero__note">Pagamento único. Para macOS e Windows. Funciona com Ableton, FL Studio, Logic e outras.</p>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hand-diagram" aria-hidden="true">
+            <div class="hand-diagram__bg"></div>
+
+            <!-- Connecting lines SVG -->
+            <div class="hand-diagram__lines">
+              <svg viewBox="0 0 380 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Subtle arc lines suggesting gesture paths -->
+                <path d="M68 29  Q190 120 312 105" stroke="rgba(254,104,37,0.15)" stroke-width="1" stroke-dasharray="4 6"/>
+                <path d="M141 23 Q190 180 314 182" stroke="rgba(254,104,37,0.10)" stroke-width="1" stroke-dasharray="4 6"/>
+                <path d="M190 0  Q190 220 190 300"  stroke="rgba(254,104,37,0.08)" stroke-width="1" stroke-dasharray="3 8"/>
+                <circle cx="190" cy="280" r="60" stroke="rgba(254,104,37,0.06)" stroke-width="1" fill="none"/>
+                <circle cx="190" cy="280" r="110" stroke="rgba(254,104,37,0.04)" stroke-width="1" fill="none"/>
+              </svg>
+            </div>
+
+            <!-- Main symbol SVG -->
+            <svg viewBox="0 0 168.14 278.69" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g fill="black">
+                <g>
+                  <rect x="142.87" y="151.41" width="16.8" height="67.26" rx="4.2" ry="4.2">
+                    <animate attributeName="x" values="142.87; 142.32; 142.87" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="y" values="151.41; 153.28; 151.41" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="width" values="16.8; 16.74; 16.8" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="height" values="67.26; 97.54; 67.26" dur="3s" repeatCount="indefinite" />
+                  </rect>
+                  <rect x="142.87" y="235.49" width="16.8" height="33.69" rx="4.2" ry="4.2">
+                    <animate attributeName="x" values="142.87; 142.32; 142.87" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="y" values="235.49; 264.76; 235.49" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="width" values="16.8; 16.74; 16.8" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="height" values="33.69; 13.93; 33.69" dur="3s" repeatCount="indefinite" />
+                  </rect>
+                  <rect x="134.47" y="218.67" width="8.4" height="16.82" rx="4.2" ry="4.2">
+                    <animate attributeName="x" values="134.47; 133.95; 134.47" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="y" values="218.67; 250.82; 218.67" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="width" values="8.4; 8.37; 8.4" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="height" values="16.82; 13.93; 16.82" dur="3s" repeatCount="indefinite" />
+                  </rect>
+                  <rect x="159.67" y="218.67" width="8.4" height="16.82" rx="4.2" ry="4.2">
+                    <animate attributeName="x" values="159.67; 159.07; 159.67" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="y" values="218.67; 250.82; 218.67" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="width" values="8.4; 8.37; 8.4" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="height" values="16.82; 13.93; 16.82" dur="3s" repeatCount="indefinite" />
+                  </rect>
+                </g>
+
+                <g>
+                  <rect x="109.27" y="33.57" width="16.8" height="33.76" rx="4.2" ry="4.2">
+                    <animate attributeName="x" values="109.27; 108.83; 109.27" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="y" values="33.57; 27.87; 33.57" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="width" values="16.8; 16.74; 16.8" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="height" values="33.76; 97.54; 33.76" dur="3s" repeatCount="indefinite" />
+                  </rect>
+                  <rect x="109.27" y="84.14" width="16.8" height="67.26" rx="4.2" ry="4.2">
+                    <animate attributeName="x" values="109.27; 108.83; 109.27" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="y" values="84.14; 139.35; 84.14" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="width" values="16.8; 16.74; 16.8" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="height" values="67.26; 13.93; 67.26" dur="3s" repeatCount="indefinite" />
+                  </rect>
+                  <rect x="100.87" y="67.33" width="8.4" height="16.82" rx="4.2" ry="4.2">
+                    <animate attributeName="x" values="100.87; 100.46; 100.87" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="y" values="67.33; 125.41; 67.33" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="width" values="8.4; 8.37; 8.4" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="height" values="16.82; 13.93; 16.82" dur="3s" repeatCount="indefinite" />
+                  </rect>
+                  <rect x="126.07" y="67.33" width="8.4" height="16.82" rx="4.2" ry="4.2">
+                    <animate attributeName="x" values="126.07; 125.58; 126.07" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="y" values="67.33; 125.41; 67.33" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="width" values="8.4; 8.37; 8.4" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="height" values="16.82; 13.93; 16.82" dur="3s" repeatCount="indefinite" />
+                  </rect>
+                </g>
+
+                <g>
+                  <rect x="75.67" y="0" width="16.8" height="84.14" rx="4.2" ry="4.2">
+                    <animate attributeName="x" values="75.67; 75.35; 75.67" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="y" values="0; 0; 0" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="width" values="16.8; 16.74; 16.8" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="height" values="84.14; 97.54; 84.14" dur="3s" repeatCount="indefinite" />
+                  </rect>
+                  <rect x="75.67" y="100.96" width="16.8" height="16.82" rx="4.2" ry="4.2">
+                    <animate attributeName="x" values="75.67; 75.35; 75.67" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="y" values="100.96; 111.48; 100.96" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="width" values="16.8; 16.74; 16.8" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="height" values="16.82; 13.93; 16.82" dur="3s" repeatCount="indefinite" />
+                  </rect>
+                  <rect x="67.27" y="84.14" width="8.4" height="16.82" rx="4.2" ry="4.2">
+                    <animate attributeName="x" values="67.27; 66.97; 67.27" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="y" values="84.14; 97.54; 84.14" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="width" values="8.4; 8.37; 8.4" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="height" values="16.82; 13.93; 16.82" dur="3s" repeatCount="indefinite" />
+                  </rect>
+                  <rect x="92.47" y="84.14" width="8.4" height="16.82" rx="4.2" ry="4.2">
+                    <animate attributeName="x" values="92.47; 92.09; 92.47" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="y" values="84.14; 97.54; 84.14" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="width" values="8.4; 8.37; 8.4" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="height" values="16.82; 13.93; 16.82" dur="3s" repeatCount="indefinite" />
+                  </rect>
+                </g>
+
+                <g>
+                  <rect x="42.07" y="16.82" width="16.8" height="50.51" rx="4.2" ry="4.2">
+                    <animate attributeName="x" values="42.07; 41.86; 42.07" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="y" values="16.82; 13.93; 16.82" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="width" values="16.8; 16.74; 16.8" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="height" values="50.51; 97.54; 50.51" dur="3s" repeatCount="indefinite" />
+                  </rect>
+                  <rect x="42.07" y="84.14" width="16.8" height="50.45" rx="4.2" ry="4.2">
+                    <animate attributeName="x" values="42.07; 41.86; 42.07" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="y" values="84.14; 125.41; 84.14" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="width" values="16.8; 16.74; 16.8" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="height" values="50.45; 13.93; 50.45" dur="3s" repeatCount="indefinite" />
+                  </rect>
+                  <rect x="33.67" y="67.33" width="8.4" height="16.82" rx="4.2" ry="4.2">
+                    <animate attributeName="x" values="33.67; 33.49; 33.67" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="y" values="67.33; 111.48; 67.33" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="width" values="8.4; 8.37; 8.4" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="height" values="16.82; 13.93; 16.82" dur="3s" repeatCount="indefinite" />
+                  </rect>
+                  <rect x="58.87" y="67.33" width="8.4" height="16.82" rx="4.2" ry="4.2">
+                    <animate attributeName="x" values="58.87; 58.6; 58.87" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="y" values="67.33; 111.48; 67.33" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="width" values="8.4; 8.37; 8.4" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="height" values="16.82; 13.93; 16.82" dur="3s" repeatCount="indefinite" />
+                  </rect>
+                </g>
+
+                <g>
+                  <rect x="8.47" y="50.45" width="16.8" height="84.14" rx="4.2" ry="4.2">
+                    <animate attributeName="x" values="8.47; 8.37; 8.47" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="y" values="50.45; 41.8; 50.45" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="width" values="16.8; 16.74; 16.8" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="height" values="84.14; 97.54; 84.14" dur="3s" repeatCount="indefinite" />
+                  </rect>
+                  <rect x="8.47" y="151.41" width="16.8" height="16.82" rx="4.2" ry="4.2">
+                    <animate attributeName="x" values="8.47; 8.37; 8.47" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="y" values="151.41; 153.28; 151.41" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="width" values="16.8; 16.74; 16.8" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="height" values="16.82; 13.93; 16.82" dur="3s" repeatCount="indefinite" />
+                  </rect>
+                  <rect x="0.07" y="134.59" width="8.4" height="16.82" rx="4.2" ry="4.2">
+                    <animate attributeName="x" values="0.07; 0; 0.07" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="y" values="134.59; 139.35; 134.59" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="width" values="8.4; 8.37; 8.4" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="height" values="16.82; 13.93; 16.82" dur="3s" repeatCount="indefinite" />
+                  </rect>
+                  <rect x="25.27" y="134.59" width="8.4" height="16.82" rx="4.2" ry="4.2">
+                    <animate attributeName="x" values="25.27; 25.12; 25.27" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="y" values="134.59; 139.35; 134.59" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="width" values="8.4; 8.37; 8.4" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="height" values="16.82; 13.93; 16.82" dur="3s" repeatCount="indefinite" />
+                  </rect>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================
+       VALUE PROPOSITION
+       ===================================================== -->
+  <section class="value-prop" id="about">
+    <div class="container">
+      <div class="value-prop__inner value-prop__inner--centered">
+        <h2 class="value-prop__heading">
+          Não é um controlador<br/>
+          É um novo jeito de<br/>
+          tocar música
+        </h2>
+        <div class="value-prop__video-wrap">
+          <iframe
+            src="https://www.youtube.com/embed/8XGvAGfeQHI"
+            title="Maestrum: toque música com movimento"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="value-prop__cta">
+          <a href="https://maestrum.gumroad.com/l/buy-maestrum?wanted=true" data-buy="demo" class="btn btn-primary btn-lg">Comprar por US$ 30</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================
+       COMPATIBILITY
+       ===================================================== -->
+  <section class="compat" id="compat">
+    <div class="container">
+
+      <div class="compat__centered">
+        <h2 class="compat__title">Conecte com</h2>
+
+        <div class="daw-icons daw-icons--centered">
+          <div class="daw-icon">
+            <img src="../src/daw-icons/ableton_icon.png" alt="Ableton Live" width="64" height="64" loading="lazy" />
+            <span>Ableton Live</span>
+          </div>
+          <div class="daw-icon">
+            <img src="../src/daw-icons/fl_icon.png" alt="FL Studio" width="64" height="64" loading="lazy" />
+            <span>FL Studio</span>
+          </div>
+          <div class="daw-icon">
+            <img src="../src/daw-icons/logic_icon.png" alt="Logic Pro" width="64" height="64" loading="lazy" />
+            <span>Logic Pro</span>
+          </div>
+        </div>
+
+        <p class="compat__desc">
+          O Maestrum se conecta ao Ableton, FL Studio, Logic ou qualquer DAW compatível com MIDI.<br/>
+          Funciona no macOS e no Windows. Você só precisa de uma webcam.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =====================================================
+       WHAT IT FEELS LIKE
+       ===================================================== -->
+  <section class="feel" id="feel">
+    <div class="container">
+      <div class="feel__header">
+        <h2 class="feel__title">
+          Como é a sensação<br/>
+          de usar o Maestrum
+        </h2>
+      </div>
+
+      <div class="feel__inner">
+
+        <div class="feel__left">
+          <div class="feel__grid-wrapper">
+            <div class="physics-grid" id="physicsGrid"></div>
+          </div>
+        </div>
+
+        <div class="feel__right">
+          <ul class="feel__list">
+            <li class="feel__item">
+              <span class="feel__item-index">01</span>
+              <span class="feel__item-text">Você para de pensar em controles e começa a pensar em movimento.</span>
+            </li>
+            <li class="feel__item">
+              <span class="feel__item-index">02</span>
+              <span class="feel__item-text">O público vê a música ganhar forma em tempo real e não consegue tirar os olhos.</span>
+            </li>
+            <li class="feel__item">
+              <span class="feel__item-index">03</span>
+              <span class="feel__item-text">Você explora texturas e dinâmicas impossíveis de alcançar com knobs e sliders.</span>
+            </li>
+            <li class="feel__item">
+              <span class="feel__item-index">04</span>
+              <span class="feel__item-text">Você se sente fisicamente conectado à música que está criando.</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================
+       SOCIAL PROOF / VIRAL POTENTIAL
+       ===================================================== -->
+  <section class="proof" id="proof">
+    <div class="container">
+      <div class="proof__inner">
+        <h2 class="proof__quote">
+          As pessoas não só ouvem<br/>Elas veem
+        </h2>
+        <p class="proof__sub">
+          O Maestrum é visual, e por isso funciona tão bem em vídeo.
+          Quem assiste entende em segundos. Quem cria compartilha
+          porque não se parece com nada do que está no feed.
+        </p>
+
+        <div class="proof__stats">
+          <div class="proof-stat">
+            <p class="proof-stat__number">60<span>fps</span></p>
+            <p class="proof-stat__label">Rastreamento em tempo real</p>
+          </div>
+          <div class="proof-stat">
+            <p class="proof-stat__number">0<span>ms</span></p>
+            <p class="proof-stat__label">Latência percebida</p>
+          </div>
+          <div class="proof-stat">
+            <p class="proof-stat__number">21<span>pts</span></p>
+            <p class="proof-stat__label">Pontos da mão rastreados</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================
+       QUICK START
+       ===================================================== -->
+  <section class="quickstart" id="quickstart">
+    <div class="container">
+      <div class="quickstart__inner">
+        <h2 class="quickstart__title">Pronto para tocar<br/>em três passos</h2>
+
+        <ol class="quickstart__timeline">
+          <li class="qs-step">
+            <div class="qs-step__marker">
+              <span class="qs-step__num">01</span>
+              <div class="qs-step__line"></div>
+            </div>
+            <div class="qs-step__body">
+              <h3 class="qs-step__title">Adicione o Maestrum como entrada MIDI na sua DAW</h3>
+              <p class="qs-step__desc">Abra as configurações de MIDI da sua DAW e selecione o Maestrum como entrada MIDI virtual. Funciona com Ableton, FL Studio, Logic e qualquer software compatível com MIDI.</p>
+            </div>
+          </li>
+          <li class="qs-step">
+            <div class="qs-step__marker">
+              <span class="qs-step__num">02</span>
+              <div class="qs-step__line"></div>
+            </div>
+            <div class="qs-step__body">
+              <h3 class="qs-step__title">Mapeie o controle que você quer mudar</h3>
+              <p class="qs-step__desc">Associe qualquer gesto a qualquer parâmetro: corte do filtro, reverb, volume, efeitos. Se a sua DAW consegue automatizar, o Maestrum consegue controlar.</p>
+            </div>
+          </li>
+          <li class="qs-step">
+            <div class="qs-step__marker">
+              <span class="qs-step__num">03</span>
+            </div>
+            <div class="qs-step__body">
+              <h3 class="qs-step__title">Comece a tocar!</h3>
+              <p class="qs-step__desc">Mova as mãos e molde o seu som. A webcam faz o resto: sem cabos, sem latência, sem interromper o seu fluxo criativo.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================
+       BUY
+       ===================================================== -->
+  <section class="buy" id="buy">
+    <div class="container">
+      <div class="buy__header">
+        <h2 class="buy__title">A sua webcam já é o hardware</h2>
+      </div>
+
+      <div class="buy__card">
+        <div class="buy__offer">
+          <p class="buy__product">Maestrum para macOS e Windows</p>
+          <p class="buy__price">US$ 30</p>
+          <p class="buy__terms">Pagamento único, em dólares americanos</p>
+          <a href="https://maestrum.gumroad.com/l/buy-maestrum?wanted=true" data-buy="pricing" class="btn btn-primary btn-lg">Comprar e baixar</a>
+          <p class="buy__note">Pagamento seguro pelo Gumroad. Está no celular? Compre agora e abra no computador o link que chega no e-mail do recibo.</p>
+        </div>
+        <ul class="buy__list">
+          <li>Controle filtros, volume, efeitos e qualquer outro parâmetro mapeável por MIDI com as mãos</li>
+          <li>Funciona com Ableton Live, FL Studio, Logic Pro e qualquer DAW compatível com MIDI</li>
+          <li>Acesso às próximas atualizações</li>
+          <li>Uso pessoal e comercial: shows, gravações, vídeos</li>
+          <li>Suporte direto de quem criou</li>
+        </ul>
+      </div>
+
+      <div class="buy__faq">
+        <details>
+          <summary>O que eu preciso para usar?</summary>
+          <p>Um computador Mac ou Windows, uma webcam e uma DAW com suporte a MIDI. Sem luvas, sensores ou outros controladores.</p>
+        </details>
+        <details>
+          <summary>Precisa de alguma configuração extra no Windows?</summary>
+          <p>Sim. Você vai precisar baixar drivers MIDI. Use <a href="https://springbeats.com/sbvmidi/" target="_blank" rel="noopener">https://springbeats.com/sbvmidi/</a> para uma instalação fácil.</p>
+        </details>
+        <details>
+          <summary>Posso usar em shows pagos e lançamentos?</summary>
+          <p>Sim. A licença cobre uso pessoal e comercial, incluindo apresentações, gravações, vídeos e projetos.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================
+       FINAL CTA
+       ===================================================== -->
+  <section class="final-cta" id="final">
+    <div class="container">
+      <div class="final-cta__inner">
+        <h2 class="final-cta__headline">
+          Toque música de um<br/>jeito que dá para <em>ver</em>
+        </h2>
+        <a href="https://maestrum.gumroad.com/l/buy-maestrum?wanted=true" data-buy="final" class="btn btn-primary btn-lg">Comprar por US$ 30</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================
+       FOOTER
+       ===================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <img class="footer__logo" src="../src/logo/logotipo.svg" alt="Maestrum" />
+
+        <ul class="footer__links">
+          <li><a href="#about">Demo</a></li>
+          <li><a href="#compat">Compatibilidade</a></li>
+          <li><a href="#quickstart">Como começar</a></li>
+          <li><a href="#buy">Preço</a></li>
+          <li><a href="#">Privacidade</a></li>
+          <li><a href="#">Termos</a></li>
+          <li><a href="#">Contato</a></li>
+        </ul>
+
+        <p class="footer__copy">&copy; 2026 Maestrum. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- =====================================================
+       SCRIPT
+       ===================================================== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@4.0.2/lib/anime.iife.min.js"></script>
+  <script src="../particle-blob.js"></script>
+  <script src="../physics-grid.js"></script>
+  <script>
+    // SVG hand animation fallback for environments where SMIL is unreliable.
+    (function () {
+      var handSvg = document.querySelector('.hand-diagram > svg[aria-hidden="true"]');
+      if (!handSvg) return;
+
+      var rects = Array.from(handSvg.querySelectorAll('rect'));
+      var defs = rects.map(function (rect) {
+        var anims = Array.from(rect.querySelectorAll('animate'));
+        var attrs = {};
+        anims.forEach(function (anim) {
+          var name = anim.getAttribute('attributeName');
+          var values = (anim.getAttribute('values') || '')
+            .split(';')
+            .map(function (v) { return parseFloat(v.trim()); })
+            .filter(function (v) { return !Number.isNaN(v); });
+          if (name && values.length >= 2) attrs[name] = values;
+        });
+        return { rect: rect, attrs: attrs };
+      }).filter(function (d) { return Object.keys(d.attrs).length > 0; });
+
+      if (!defs.length) return;
+
+      var DURATION_MS = 3000;
+      var start = performance.now();
+
+      function lerp(a, b, t) {
+        return a + (b - a) * t;
+      }
+
+      function frame(now) {
+        var phase = ((now - start) % DURATION_MS) / DURATION_MS; // 0..1
+        var seg = phase < 0.5 ? 0 : 1;
+        var localT = seg === 0 ? (phase / 0.5) : ((phase - 0.5) / 0.5);
+
+        defs.forEach(function (def) {
+          Object.keys(def.attrs).forEach(function (attr) {
+            var values = def.attrs[attr];
+            var a = values[Math.min(seg, values.length - 1)];
+            var b = values[Math.min(seg + 1, values.length - 1)];
+            var v = lerp(a, b, localT);
+            def.rect.setAttribute(attr, v.toFixed(2));
+          });
+        });
+
+        requestAnimationFrame(frame);
+      }
+
+      requestAnimationFrame(frame);
+    })();
+
+    // Track which buy button sends people to checkout
+    document.querySelectorAll('[data-buy]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        gtag('event', 'buy_click', {
+          button_location: link.dataset.buy,
+          transport_type: 'beacon'
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
